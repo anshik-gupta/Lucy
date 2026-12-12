@@ -1,0 +1,28 @@
+.button {
+  background-color: #6AB0AF;
+  color: #172E2E;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background-color: #F5A89A;
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.ready {
+  background-color: #6AB0AF;
+}
+
+.active {
+  background-color: #F5A89A;
+}

@@ -4,6 +4,8 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+import geminiRoutes from './routes/gemini.routes.js';
+
 const app = express();
 
 app.use(cors({
@@ -17,6 +19,8 @@ app.get('/health', (req, res) => {
         message: 'Lucy server is running!'
     });
 });
+
+app.use('/api/live', geminiRoutes);
 
 const PORT = process.env.PORT || 3000;
 

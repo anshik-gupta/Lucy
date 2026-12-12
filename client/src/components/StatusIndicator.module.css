@@ -1,0 +1,21 @@
+.indicator {
+  color: #568F8E;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.readyDot {
+  background-color: #6AB0AF;
+}
+
+.activeDot {
+  background-color: #F5A89A;
+}
