@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 
-export async function connectToGemini(token) {
+export async function connectToGemini(token, onAudioData) {
     const ai = new GoogleGenAI({
         apiKey: token,
         httpOptions: {
@@ -21,7 +21,19 @@ export async function connectToGemini(token) {
             },
 
             onmessage: (message) => {
-                console.log('Gemini response received:', message);
+                const parts = message.serverContent?.modelTurn?.parts;
+
+                if (!parts) return;
+
+                parts.forEach((part) => {
+                    if (part.inlineData?.mimeType?.startsWith('audio/pcm')) {
+                        onAudioData(part.inlineData.data);
+                    }
+
+                    if (part.text) {
+                        console.log('Gemini:', part.text);
+                    }
+                });
             },
 
             onerror: (error) => {
